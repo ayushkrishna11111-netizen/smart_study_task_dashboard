@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1 — Smart Study & Task Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-brand">
+                <div class="brand-icon">📚</div>
+                <div>
+                    <h1>Smart Study & Task Dashboard</h1>
+                    <p class="subtitle">Unit 1 — Organize, Track, and Boost Your Learning</p>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-pill"><span id="headerTotalCount">0</span> Tasks</div>
+                <div class="stat-pill success"><span id="headerCompletedCount">0</span> Done</div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-grid">
+            <!-- Left Column: Task Manager & Progress -->
+            <section class="dashboard-column left-column">
+                <!-- Progress Card -->
+                <div class="card progress-card">
+                    <h2>Study Progress</h2>
+                    <div class="progress-display">
+                        <div class="donut-container">
+                            <svg class="donut-ring" width="100" height="100" viewBox="0 0 100 100">
+                                <circle class="donut-bg" cx="50" cy="50" r="40" />
+                                <circle class="donut-progress" id="donutProgressCircle" cx="50" cy="50" r="40" />
+                            </svg>
+                            <div class="donut-text"><span id="donutPercentage">0%</span></div>
+                        </div>
+                        <div class="progress-details">
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+                            </div>
+                            <p id="progressStatusText">0 of 0 tasks completed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task Manager Card -->
+                <div class="card task-card">
+                    <div class="card-header-flex">
+                        <h2>Study Tasks</h2>
+                        <button id="clearCompletedBtn" class="btn btn-text text-danger" title="Clear completed tasks">Clear Done</button>
+                    </div>
+
+                    <!-- Add Task Form -->
+                    <form id="taskForm" class="task-form">
+                        <input type="hidden" id="editingTaskId">
+                        <div class="input-group">
+                            <input type="text" id="taskInput" placeholder="What do you need to study today?" required autocomplete="off">
+                            <select id="taskPriority" aria-label="Task Priority">
+                                <option value="low">Low Priority</option>
+                                <option value="medium" selected>Medium Priority</option>
+                                <option value="high">High Priority</option>
+                            </select>
+                            <button type="submit" id="taskSubmitBtn" class="btn btn-primary">Add Task</button>
+                        </div>
+                    </form>
+
+            <!-- Right Column: Study Notes & AI Helper -->
+            <section class="dashboard-column right-column">
+                <!-- Study Notes Card -->
+                <div class="card notes-card">
+                    <div class="card-header-flex">
+                        <h2>Study Notes</h2>
+                        <span id="saveStatus" class="save-status">Saved</span>
+                    </div>
+                    <p class="card-hint">Your notes auto-save instantly as you type.</p>
+                    <textarea id="studyNotes" placeholder="Type lecture notes, summaries, or formulae here..." rows="12"></textarea>
+                </div>
+
+                <!-- AI Study Helper Card -->
+                <div class="card ai-card">
+                    <div class="card-header-flex">
+                        <h2>AI Study Helper</h2>
+                        <span class="ai-badge">Proxy / Offline Ready</span>
+                    </div>
+                    <p class="card-hint">Select a study action and generate AI insights.</p>
+                    
+                    <div class="ai-controls">
+                        <div class="ai-select-wrapper">
+                            <select id="aiActionSelect" aria-label="AI Action">
+                                <option value="summarize">📝 Summarize Notes</option>
+                                <option value="quiz">❓ Generate Quiz Questions</option>
+                                <option value="study-plan">📅 Create Study Plan</option>
+                            </select>
+                        </div>
+                        <div class="ai-proxy-config">
+                            <input type="text" id="aiProxyUrlInput" placeholder="Optional AI Proxy URL (blank = offline mode)" autocomplete="off">
+                        </div>
+                        <button id="aiGenerateBtn" class="btn btn-secondary ai-btn">
+                            <span class="ai-sparkle">✨</span> AI Generate
+                        </button>
+                    </div>
+
+                    <!-- AI Output Area -->
+                    <div id="aiOutputContainer" class="ai-output-container hidden">
+                        <div class="ai-output-header">
+                            <h3 id="aiOutputTitle">AI Response</h3>
+                            <span id="aiModeIndicator" class="ai-mode-badge">Offline Fallback Mode</span>
+                        </div>
+                        <div id="aiOutputContent" class="ai-output-content"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Unit 1 — Smart Study & Task Dashboard &bull; Vanilla HTML, CSS & JS</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+                    <!-- Controls: Search & Filters -->
+                    <div class="task-controls">
+                        <div class="search-box">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" id="searchInput" placeholder="Search tasks..." autocomplete="off">
+                        </div>
+                        <div class="filter-buttons" role="group" aria-label="Task filters">
+                            <button type="button" class="filter-btn active" data-filter="all">All</button>
+                            <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+                            <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+                        </div>
+                    </div>
+
+                    <!-- Task List -->
+                    <ul id="taskList" class="task-list"></ul>
+                    <div id="emptyTaskState" class="empty-state hidden">
+                        <p>No tasks found. Add a study task above to get started!</p>
+                    </div>
+                </div>
+            </section>
